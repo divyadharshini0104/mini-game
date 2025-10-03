@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Whack</title>
+  <style>
+    body { text-align: center; background:#222; color:white; }
+    #grid { display:grid; grid-template-columns: repeat(3,100px); gap:10px; justify-content:center; }
+    .square { width:100px; height:100px; background:#555; }
+    .mole { background: brown; }
+  </style>
+</head>
+<body>
+  <h1>Whack-a-Mole</h1>
+  <div id="grid"></div>
+  <h2 id="score">Score: 0</h2>
+  
+</body>
+<script>
+  const grid=document.getElementById("grid");
+  let score=0; let hitPos=null;
+
+for(let i=0;i<9;i++){
+  let square=document.createElement("div");
+  square.classList.add("square");
+  square.setAttribute("id",i);
+  square.addEventListener("click",()=>{
+    if(square.id==hitPos){ score++; document.getElementById("score").textContent="Score: "+score; hitPos=null; }
+  });
+  grid.appendChild(square);
+}
+
+function randomMole(){
+  document.querySelectorAll(".square").forEach(s=>s.classList.remove("mole"));
+  let rand=Math.floor(Math.random()*9);
+  let mole=document.getElementById(rand);
+  mole.classList.add("mole");
+  hitPos=mole.id;
+}
+
+setInterval(randomMole,700);
+
+</script>
+
+</html>

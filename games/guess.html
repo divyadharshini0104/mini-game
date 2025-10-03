@@ -1,0 +1,32 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess</title>
+  <style>
+  body { text-align:center; background:#222; color:white; }
+  input,button { margin:10px; padding:5px; }
+</style>
+</head>
+<body>
+  <h1>Guess the Number (1-100)</h1>
+  <input type="number" id="guessInput">
+  <button onclick="checkGuess()">Guess</button>
+  <h2 id="message"></h2>
+  
+</body>
+
+
+<script>
+  let secret=Math.floor(Math.random()*100)+1;
+
+function checkGuess(){
+  let guess=document.getElementById("guessInput").value;
+  let msg=document.getElementById("message");
+  if(guess==secret){ msg.textContent="🎉 Correct!"; }
+  else if(guess>secret){ msg.textContent="Too High!"; }
+  else msg.textContent="Too Low!";
+}
+</script>
+
+</html>

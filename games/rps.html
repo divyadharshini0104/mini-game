@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RPS</title>
+  <style>
+    body {
+       margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: url('images/rpsgame.jpg') no-repeat center center/cover;
+      background-color: #111;
+      font-family: 'poppins', sans-serif;
+      color: white;
+    }
+    canvas {
+      background: rgba(0,0,0,0.7);
+      border: 2px solid #cc6d9cdc;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #cc6d9cdc;
+    }
+    button { margin: 10px; padding: 10px 20px; }
+    #result {
+      font-size: 1.5em;
+      margin-top: 20px;
+      
+    }
+  </style>
+</head>
+<body>
+  <h1>Rock Paper Scissors</h1>
+  <button onclick="play('rock')">Rock</button>
+  <button onclick="play('paper')">Paper</button>
+  <button onclick="play('scissors')">Scissors</button>
+  <h2 id="result"></h2>
+ 
+</body>
+<script>
+   function play(userChoice) {
+  const choices = ["rock","paper","scissors"];
+  const compChoice = choices[Math.floor(Math.random()*3)];
+  let result="";
+
+  if(userChoice==compChoice) result="Draw!";
+  else if(
+    (userChoice=="rock" && compChoice=="scissors") ||
+    (userChoice=="paper" && compChoice=="rock") ||
+    (userChoice=="scissors" && compChoice=="paper")
+  ) result="You Win!";
+  else result="You Lose!";
+
+  document.getElementById("result").textContent = 
+    `You: ${userChoice} |
+     Computer: ${compChoice} → ${result}`;
+}
+</script>
+</html>

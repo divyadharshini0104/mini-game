@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Memory</title>
+  <style>
+  body { text-align: center; background: #222; color: #fff; }
+  #grid { display: grid; grid-template-columns: repeat(4,100px); gap: 10px; justify-content: center; }
+  .card { width: 100px; height: 100px; background: #555; display:flex; justify-content:center; align-items:center; font-size:2rem; cursor:pointer; }
+</style>
+</head>
+<body>
+  <h1>Memory Game</h1>
+  <div id="grid"></div>
+  
+</body>
+
+
+<script>
+  const grid = document.getElementById("grid");
+  const cards = ["🍎","🍌","🍎","🍌","🍒","🍒","🍇","🍇"];
+  let chosen=[], chosenIds=[], won=[];
+
+function createBoard(){
+  const shuffled = cards.sort(()=>0.5-Math.random());
+  shuffled.forEach((c,i)=>{
+    let card=document.createElement("div");
+    card.setAttribute("class","card");
+    card.setAttribute("data-id",i);
+    card.addEventListener("click",flipCard);
+    grid.appendChild(card);
+  });
+}
+
+function flipCard(){
+  let id=this.getAttribute("data-id");
+  if(chosenIds.includes(id)) return;
+  this.textContent=cards[id];
+  chosen.push(cards[id]); chosenIds.push(id);
+  if(chosen.length===2) setTimeout(checkMatch,500);
+}
+
+function checkMatch(){
+  let all=document.querySelectorAll(".card");
+  if(chosen[0]===chosen[1]){
+    won.push(chosen[0]);
+  } else {
+    all[chosenIds[0]].textContent="";
+    all[chosenIds[1]].textContent="";
+  }
+  chosen=[]; chosenIds=[];
+  if(won.length===cards.length/2) alert("You Won!");
+}
+
+createBoard();
+</script>
+</html>
